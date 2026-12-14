@@ -1,7 +1,6 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar, form_input_vw_over_time_line_chart
 
@@ -124,9 +123,10 @@ content = html.Div([
             html.Br(),html.Br(),
             dbc.Row([
                 dbc.Col(md=2, className="text-white", style={'textAlign': 'left'}, children=[
-                    dbc.FormGroup([
+                    html.Div(className="mb-3", children=[
                         html.H4("Y axis:"),
                         dcc.RadioItems(
+                            inline=True,
                             id="y-axis-input-2",
                             className="text-white", 
                             options=[

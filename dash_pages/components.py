@@ -1,7 +1,6 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from data_processor.data_objects import DataObject
 from metadata import Columns, DataDirs, FigDimensions, YEAR_0, YEAR_N
@@ -63,7 +62,7 @@ navbar = dbc.Card(className="text-white bg-primary", style={"z-index":"2000"}, c
 ])
 
 
-year_slider_and_groups_selection = dbc.FormGroup([
+year_slider_and_groups_selection = html.Div(className="mb-3", children=[
     html.Br(),
     dbc.Row([
         dbc.Col(md=8, className="text-white", children=[
@@ -119,7 +118,7 @@ year_slider_and_groups_selection = dbc.FormGroup([
 ])
 
 
-form_input_vw_over_time_line_chart = dbc.FormGroup([
+form_input_vw_over_time_line_chart = html.Div(className="mb-3", children=[
     html.Br(),
     dbc.Row([
         dbc.Col(md=2),
@@ -141,7 +140,7 @@ form_input_vw_over_time_line_chart = dbc.FormGroup([
     ]),
     dbc.Row([
         dbc.Col(md=2, style={'textAlign': 'center'}, children=[
-            dbc.Button("Clear canvas", id="clear-all-input", className="mr-2 bg-primary")
+            dbc.Button("Clear canvas", id="clear-all-input", className="me-2 bg-primary")
         ]),
         dbc.Col(md=2, style={'textAlign': 'left'}, children=[
             dcc.Dropdown(
@@ -153,6 +152,7 @@ form_input_vw_over_time_line_chart = dbc.FormGroup([
         ]),
         dbc.Col(md=2, style={'textAlign': 'center'}, children=[
             dcc.Checklist(
+                inline=True,
                 id="show-hide-input",
                 className="text-white", 
                 options=[
@@ -188,6 +188,7 @@ form_input_vw_over_time_line_chart = dbc.FormGroup([
         ]),
         dbc.Col(md=2, style={'textAlign': 'left'}, children=[
             dcc.RadioItems(
+                inline=True,
                 id="y-axis-input",
                 className="text-white", 
                 options=[
@@ -202,7 +203,7 @@ form_input_vw_over_time_line_chart = dbc.FormGroup([
 ])
 
 
-form_input_line_vw_timeline_short = dbc.FormGroup([
+form_input_line_vw_timeline_short = html.Div(className="mb-3", children=[
     html.Br(),
     dbc.Row([
         dbc.Col(md=2),
@@ -224,7 +225,7 @@ form_input_line_vw_timeline_short = dbc.FormGroup([
     ]),
     dbc.Row([
         dbc.Col(md=2, style={'textAlign': 'center'}, children=[
-            dbc.Button("Clear canvas", id="clear-all-input", className="mr-2 bg-primary")
+            dbc.Button("Clear canvas", id="clear-all-input", className="me-2 bg-primary")
         ]),
         dbc.Col(md=2, style={'textAlign': 'left'}, children=[
             dcc.Dropdown(
@@ -236,6 +237,7 @@ form_input_line_vw_timeline_short = dbc.FormGroup([
         ]),
         dbc.Col(md=2, style={'textAlign': 'center'}, children=[
             dcc.Checklist(
+                inline=True,
                 id="show-hide-input-short",
                 className="text-white", 
                 options=[
@@ -271,6 +273,7 @@ form_input_line_vw_timeline_short = dbc.FormGroup([
         ]),
         dbc.Col(md=2, style={'textAlign': 'left'}, children=[
             dcc.RadioItems(
+                inline=True,
                 id="y-axis-input",
                 className="text-white", 
                 options=[

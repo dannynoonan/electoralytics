@@ -1,8 +1,7 @@
 import dash
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 import flask
 
 import pandas as pd
@@ -620,5 +619,5 @@ def display_electoral_collge_intro_tab4(year_input):
 
 
 if __name__ == '__main__':
-    app.run_server(debug=True)
+    app.run(debug=True)
     
