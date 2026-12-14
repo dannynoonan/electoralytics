@@ -387,7 +387,7 @@ def build_vw_by_state_scatter_bubbles(data_obj, groups_dir, max_small, fig_width
     fig.update_traces(
         hovertemplate="<br>".join([
             "<b>%{customdata[0]}</b><br>",
-            "Popular Vote: <b>%{customdata[1]:,}</b>",
+            "Popular Vote (Turnout): <b>%{customdata[1]:,}</b>",
             "Electoral College Votes: <b>%{x}</b>",
             "Popular Vote Per Elector: <b>%{customdata[2]:,}</b>",
             "Voter Weight: <b>%{y:.2f}</b>",

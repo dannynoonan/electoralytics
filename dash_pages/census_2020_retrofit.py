@@ -12,7 +12,7 @@ content = html.Div([
         dbc.CardBody([
             html.Br(),
             dbc.Row(className="text-white", justify="center", align="center", children=[
-                html.H3("Retrofitting the 2020 Census to 2020 Election data"),
+                html.H3("Retrofitting 2020 Census data to the 2020 Election"),
             ]),
             html.Br(),
             dbc.Row([
@@ -64,7 +64,7 @@ content = html.Div([
                 dbc.Col(md=3, children=[
                     html.Div(className="list-group sticky-top", children=[
                         html.A(href="/census-2020-retrofit", className="list-group-item list-group-item-action active", children=[
-                            "→ [5/5/2021] Retrofitting the 2020 Census to 2020 Election data"]),
+                            "→ [5/5/2021] Retrofitting 2020 Census data to the 2020 Election"]),
                         html.A(href="/voter-weight-electoral-college-bias-intro", className="list-group-item list-group-item-action", children=[
                             "[4/2/2021] Visualizing the “Jim Crow Power”"]),
                         html.A(href="/voter-weight-calculation", className="list-group-item list-group-item-action", children=[

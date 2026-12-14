@@ -34,6 +34,29 @@ frame = 1960
 # py.plot(fig, filename=filename, auto_open=True)
 
 
+
+# process input
+bar_year = int(bar_year_input)
+scatter_year = int(scatter_year_input)
+# fig titles
+bar_title = "Comparing Voter Weight:<br>How much did each vote count in each state?"
+scatter_title = "How did each state’s Electoral College apportionment<br>compare to its voter turnout?"
+groups_label = "Civil War alliance"
+# filenames
+filename = f"fig_bar_slavery_jimcrow_vw_bias_{groupings}{max_small}_{fig_width}"
+# filename = f"fig_scatter_dots_slavery_jimcrow_vw_bias_{groupings}{max_small}_{fig_width}"
+# generate figs
+fig = bar_plots.build_vw_by_state_bar(
+    data_obj, ddirs.ACW, 4, frame=frame, color_col=cols.GROUP, show_era=False, base_fig_title=bar_title, fig_height=800, groups_label=groups_label)
+report = dp.Report(dp.Plot(fig)) 
+report.publish(name=filename, open=True, visibility='PUBLIC') 
+
+fig = scatter_plots.build_vw_by_state_scatter_dots(
+    data_obj, ddirs.ACW, 4, frame=frame, show_era=False, base_fig_title=scatter_title, groups_label=groups_label)
+
+
+
+
 # animations
 fig = scatter_plots.build_vw_by_state_scatter_dots(data_obj, groupings, max_small, fig_width=fig_width)
 filename = f'anim_scatter_state_vw_dots_{groupings}{max_small}_{fig_width}'
