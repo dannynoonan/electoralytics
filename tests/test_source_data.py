@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-YEARS = [2012, 2016, 2020]
+YEARS = [2012, 2016, 2020, 2024]
 # these states split their electors, so the source data leaves Swing Weight blank
 SPLIT_ELECTOR_STATES = {"ME", "NE"}
 
@@ -53,7 +53,7 @@ def test_swing_weight(rows, year):
         assert float(actual) == pytest.approx(expected, rel=0.02, abs=0.05), abbrev
 
 
-@pytest.mark.parametrize("year", range(1828, 2021, 4))
+@pytest.mark.parametrize("year", range(1828, 2025, 4))
 def test_margin_is_positive_only_where_the_state_backed_the_winner(rows, year):
     winner = rows["US"][f"{year} Party"]
     for abbrev, row in states(rows).items():

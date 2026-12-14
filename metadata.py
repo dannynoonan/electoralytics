@@ -213,7 +213,7 @@ COLORS_PLOTLY = ['#636EFA', '#FECB52', '#00CC96', '#AB63FA', '#FFA15A', '#19D3F3
 
 # years
 YEAR_0 = 1800
-YEAR_N = 2020
+YEAR_N = 2024
 
 # animations
 FRAME_RATE = 1000

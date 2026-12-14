@@ -87,3 +87,15 @@ def test_every_page_loads(app):
     router = next(d for d in client.get("/_dash-dependencies").get_json() if d["output"] == "page-content.children")
     for page in PAGES:
         assert run_callback(client, router, {}, url=page).status_code == 200, page
+
+
+def test_year_callbacks_run_for_the_latest_election(app):
+    from metadata import YEAR_N
+
+    client = app.server.test_client()
+    props = default_props(app)
+    for dependency in client.get("/_dash-dependencies").get_json():
+        # sliders with a fractional maximum belong to the 2020 census article, not to an election year
+        years = {i["id"]: YEAR_N for i in dependency["inputs"] if props.get(i["id"], {}).get("max") == YEAR_N}
+        if years:
+            assert run_callback(client, dependency, props, **years).status_code == 200, dependency["output"]

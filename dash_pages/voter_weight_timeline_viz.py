@@ -27,7 +27,7 @@ content = html.Div([
             html.Hr(className="border-light"),
             html.Br(),
             dbc.Row(className="text-white", justify="center", align="center", children=[
-                html.H3("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2020"),
+                html.H3("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2024"),
             ]),
             html.Br(),
             dbc.Row([
@@ -44,7 +44,7 @@ content = html.Div([
                             html.H4("Using the Annotated Voter Weight timeline chart", className="card-title"),
                             html.P(className="card-text", children=[
                                 "The line chart above shows Voter Weight trends as a function of time, spanning every US presidential election between 1800 and \
-                                2020.",
+                                2024.",
                             ]),
                             html.P(className="card-text", children=[
                                 "When you first load the page, it displays aggregate/average data at the state-group level (with “Civil War” grouping selected). \
