@@ -1,7 +1,6 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar, form_input_vw_over_time_line_chart
 
@@ -28,7 +27,7 @@ content = html.Div([
             html.Hr(className="border-light"),
             html.Br(),
             dbc.Row(className="text-white", justify="center", align="center", children=[
-                html.H3("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2020"),
+                html.H3("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2024"),
             ]),
             html.Br(),
             dbc.Row([
@@ -45,7 +44,7 @@ content = html.Div([
                             html.H4("Using the Annotated Voter Weight timeline chart", className="card-title"),
                             html.P(className="card-text", children=[
                                 "The line chart above shows Voter Weight trends as a function of time, spanning every US presidential election between 1800 and \
-                                2020.",
+                                2024.",
                             ]),
                             html.P(className="card-text", children=[
                                 "When you first load the page, it displays aggregate/average data at the state-group level (with “Civil War” grouping selected). \
@@ -124,9 +123,10 @@ content = html.Div([
             html.Br(),html.Br(),
             dbc.Row([
                 dbc.Col(md=2, className="text-white", style={'textAlign': 'left'}, children=[
-                    dbc.FormGroup([
+                    html.Div(className="mb-3", children=[
                         html.H4("Y axis:"),
                         dcc.RadioItems(
+                            inline=True,
                             id="y-axis-input-2",
                             className="text-white", 
                             options=[

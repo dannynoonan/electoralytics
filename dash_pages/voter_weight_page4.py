@@ -1,7 +1,6 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar, data_obj
 
@@ -53,8 +52,10 @@ content = html.Div([
                                 href="https://www.npr.org/2020/09/30/918717270/the-electoral-college", target="_blank"), " gets to the heart of what caught my \
                                 attention:"
                             ]),
-                            html.Iframe(id="jw_embed", width="100%", height="423", 
-                                src="https://www.npr.org/embedded-video?storyId=918717270&mediaId=930549092&jwMediaType=null"),
+                            # YouTube refuses to play embeds that don't send a referrer
+                            html.Iframe(id="npr-video", width="100%", height="423", title="Why Do We Still Have The Electoral College? (NPR)",
+                                src="https://www.youtube-nocookie.com/embed/LGImf3Ur6sc", referrerPolicy="strict-origin-when-cross-origin",
+                                allow="encrypted-media; fullscreen; picture-in-picture"),
                         ])
                     ])
                 ]),

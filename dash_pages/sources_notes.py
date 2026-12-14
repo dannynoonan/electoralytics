@@ -1,7 +1,6 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar
 
@@ -344,12 +343,30 @@ content = html.Div([
                                         href="https://www.gettyimages.com/detail/news-photo/supporter-of-us-president-donald-trump-carries-a-news-photo/1230455296"), 
                                     ]),
                                 ]),
-                                dcc.Link("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2020", href="/voter-weight-timeline-visualization"),
+                                dcc.Link("Appendix 2: Annotated Timeline Charting Voter Weight Trends: 1800 - 2024", href="/voter-weight-timeline-visualization"),
                                 html.Ul(children=[
                                     html.Li(children=[
                                         "Portrait of President Andrew Jackson (1832), ", dcc.Link("University of Tennessee Knoxville", target="_blank", 
                                         href="https://history.utk.edu/uts-andrew-jackson-project-now-available-online/"), 
                                     ]),
+                                ]),
+                            ]),
+                        ])
+                    ]),
+                    html.Br(),
+                    dbc.Card(className="border-success", children=[
+                        dbc.CardBody([
+                            html.H4("Election data", className="card-title"),
+                            html.Ul(children=[
+                                html.Li(children=[
+                                    "2024 popular and electoral votes: “Official 2024 Presidential General Election Results”, ",
+                                    html.I("Federal Election Commission"), " (Jan. 16, 2025), ", dcc.Link("fec.gov", target="_blank",
+                                    href="https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf"),
+                                ]),
+                                html.Li(children=[
+                                    "2024 total population: “State Population Totals: 2020-2024”, ", html.I("US Census Bureau"), ", ",
+                                    dcc.Link("census.gov", target="_blank",
+                                    href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv"),
                                 ]),
                             ]),
                         ])

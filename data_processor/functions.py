@@ -28,6 +28,14 @@ def map_to_subdir(groups_dir, max_small):
     return subdir
 
 
+def fill_missing(df, value=-1):
+    """
+    replace NaNs in every column; text columns must become object dtype first, or pandas rejects a numeric fill value
+    """
+    text_cols = df.select_dtypes(exclude='number').columns
+    return df.astype({col: object for col in text_cols}).fillna(value)
+
+
 def flatten_state_color_map(all_states_meta_df, groups_dir):
     """
     in rare case of state not being able to proxy thru its group to determine its color, map states to colors explicitly

@@ -1,3 +1,19 @@
 __pycache__/
+.venv/
 .DS_Store
 .vscode/
+
+# credentials
+chart_studio_auth.py
+
+# local leftovers, kept on disk only
+data/_bk*/
+data/censusDiffJunk/
+dp-cache/
+old_assets_figures/
+static/notInUse/
+static/1860Census.pdf
+static/screenshots/lineChartWIvsGAsince1800_prev.png
+static/screenshots/scatterBubblesAcw1932.png
+html_figures/anim_map_state_vw_acw5_1000.html
+html_figures/fig_bar_state_vw_color_by_group_*_acw4_1000.html

@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 
-from data_processor.functions import get_era_for_year, map_to_subdir, apply_animation_settings
+from data_processor.functions import apply_animation_settings, fill_missing, get_era_for_year, map_to_subdir
 from metadata import Columns, DataDirs, FigDimensions, GROUPS_FOR_DIR, GROUP_COLORS, YEAR_0, YEAR_N
 
 
@@ -140,7 +140,7 @@ def build_vw_by_state_map(data_obj, groups_dir, max_small, color_col=None, fig_w
 
     elif color_col == cols.GROUP:
         # while I would prefer the NaNs to declare themselves as such, they don't render nicely as customdata params in hovertemplates
-        pivot_on_year_df.fillna(-1, inplace=True)
+        pivot_on_year_df = fill_missing(pivot_on_year_df)
         # init figure where state is determined by its state group
         fig = px.choropleth(pivot_on_year_df, locations=cols.ABBREV, color=color_col, title=fig_title,
                             locationmode='USA-states', scope="usa", custom_data=custom_data,

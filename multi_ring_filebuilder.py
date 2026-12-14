@@ -140,8 +140,8 @@ while year <= YEAR_N:
     # remove states where votes counted is 'Rejected'
     year_data = year_data[year_data[cols.VOTES_COUNTED] != 'Rejected']
     # set votes counted and vote margin to 0 where votes counted is 'NoPop'
-    year_data[cols.VOTES_COUNTED][year_data[cols.VOTES_COUNTED] == 'NoPop'] = 0
-    year_data[cols.VOTE_MARGIN][year_data[cols.VOTE_MARGIN] == 'NoPop'] = 0
+    year_data[cols.VOTES_COUNTED] = year_data[cols.VOTES_COUNTED].replace('NoPop', '0')
+    year_data[cols.VOTE_MARGIN] = year_data[cols.VOTE_MARGIN].replace('NoPop', '0')
     
     # explicitly set type of votes counted and vote margin to int (not sure why this isn't automatic)
     year_data[[cols.VOTES_COUNTED]] = year_data[[cols.VOTES_COUNTED]].astype(int)

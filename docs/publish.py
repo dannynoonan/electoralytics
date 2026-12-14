@@ -2,7 +2,6 @@
 # import argparse
 # import os
 
-import datapane as dp 
 import plotly.io as pio
 
 from metadata import Columns, DataDirs, FigDimensions
@@ -27,11 +26,29 @@ frame = 1960
 # publishing templates
 # (1) html
 # pio.write_html(fig, file=f'{html_dir}/{filename}.html', auto_open=True)
-# (2) datapane
-# report = dp.Report(dp.Plot(fig)) 
-# report.publish(name=filename, open=True, visibility='PUBLIC') 
-# (3) plotly
+# (2) plotly
 # py.plot(fig, filename=filename, auto_open=True)
+
+
+
+# process input
+bar_year = int(bar_year_input)
+scatter_year = int(scatter_year_input)
+# fig titles
+bar_title = "Comparing Voter Weight:<br>How much did each vote count in each state?"
+scatter_title = "How did each state’s Electoral College apportionment<br>compare to its voter turnout?"
+groups_label = "Civil War alliance"
+# filenames
+filename = f"fig_bar_slavery_jimcrow_vw_bias_{groupings}{max_small}_{fig_width}"
+# filename = f"fig_scatter_dots_slavery_jimcrow_vw_bias_{groupings}{max_small}_{fig_width}"
+# generate figs
+fig = bar_plots.build_vw_by_state_bar(
+    data_obj, ddirs.ACW, 4, frame=frame, color_col=cols.GROUP, show_era=False, base_fig_title=bar_title, fig_height=800, groups_label=groups_label)
+
+fig = scatter_plots.build_vw_by_state_scatter_dots(
+    data_obj, ddirs.ACW, 4, frame=frame, show_era=False, base_fig_title=scatter_title, groups_label=groups_label)
+
+
 
 
 # animations
