@@ -53,14 +53,14 @@ def test_swing_weight(rows, year):
         assert float(actual) == pytest.approx(expected, rel=0.02, abs=0.05), abbrev
 
 
-@pytest.mark.parametrize("year", [
-    pytest.param(2012, marks=pytest.mark.xfail(
-        strict=True, reason="IN and NC are labelled Democrat in 2012, but their margins are negative")),
-    2016,
-    2020,
-])
+@pytest.mark.parametrize("year", range(1828, 2021, 4))
 def test_margin_is_positive_only_where_the_state_backed_the_winner(rows, year):
     winner = rows["US"][f"{year} Party"]
     for abbrev, row in states(rows).items():
+        margin = row[f"{year} Vote margin"]
+        if margin in ("", "NoPop", "Rejected"):
+            continue
+        if (year, abbrev) == (1860, "NJ"):
+            continue  # Lincoln won most of New Jersey's electors but lost its popular vote
         backed_winner = row[f"{year} Party"] == winner
-        assert (int(row[f"{year} Vote margin"]) > 0) == backed_winner, abbrev
+        assert (int(margin) > 0) == backed_winner, abbrev
