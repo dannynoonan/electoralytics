@@ -1,0 +1,16 @@
+# The site on the shared server. Caddy, in the shared-infra repo, serves it over HTTPS
+# and reaches it at electoralytics:8050 on the `web` network, so no ports are published.
+name: electoralytics
+
+services:
+  app:
+    build: .
+    image: electoralytics:latest
+    restart: unless-stopped
+    networks:
+      web:
+        aliases: [electoralytics]
+
+networks:
+  web:
+    external: true # shared by every site on the server; created by shared-infra's deploy.sh
