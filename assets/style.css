@@ -1,0 +1,115 @@
+/*
+ * Keeps the site's original look on Bootstrap 5 and Dash 4. Dash loads this file automatically.
+ * Dash adds its own component styles after this file, so those rules need the extra "body" to win.
+ */
+
+/* Bootstrap 5 changed the default spacing, link underlines and divider opacity */
+.row,
+.container-fluid {
+    --bs-gutter-x: 1.875rem;
+}
+
+.card {
+    --bs-card-spacer-x: 1.25rem;
+    --bs-card-spacer-y: 1.25rem;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    opacity: 1;
+}
+
+/* Bootstrap 5 stretches every child of a row to full width, which stops headings from centering */
+.row > h1,
+.row > h2,
+.row > h3,
+.row > h4,
+.row > h5 {
+    width: auto;
+}
+
+/* Bootstrap 5 only pads list items inside a .list-group, and the home page cards have no such parent */
+a.list-group-item {
+    padding: 0.75rem 1.25rem;
+}
+
+/* labels of unselected tabs, which sit on a green background */
+.nav-tabs .nav-link:not(.active) {
+    color: inherit;
+}
+
+.nav-tabs:not(.nav-pills) .nav-link.active {
+    color: #2c3e50;
+}
+
+/* Dash 4 form controls */
+body {
+    --Dash-Fill-Interactive-Strong: #2c3e50;
+}
+
+body .text-white .dash-options-list-option,
+body .text-white.dash-options-list .dash-options-list-option,
+body .text-white .dash-options-list-option:focus-within {
+    color: white;
+}
+
+body .dash-slider-track {
+    background-color: #e9e9e9;
+}
+
+body .dash-slider-thumb {
+    border-color: #96dbfa;
+    background-color: white;
+}
+
+body .dash-slider-range {
+    background-color: #abe2fb;
+}
+
+body .dash-slider-root:not([data-included='false']) .dash-slider-range {
+    background-color: #abe2fb;
+}
+
+/*
+ * Dash 4 draws each slider notch below the line, as part of its label. Draw it on the line instead.
+ * --line-gap is the distance from the top of a label up to the middle of the line: labels are 12px tall, and the
+ * line is 28px above the bottom of the slider.
+ */
+body .dash-slider-mark {
+    --line-gap: 12px;
+    bottom: calc(16px - var(--line-gap)) !important;
+}
+
+body .dash-slider-mark:before {
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    top: calc(-4px - var(--line-gap));
+    bottom: auto;
+    border: 2px solid #96dbfa;
+    border-radius: 50%;
+    background-color: white;
+}
+
+body .dash-slider-mark-outside-selection:before {
+    border-color: #e9e9e9;
+}
+
+/* a rotated label starts at its notch and pivots around it, so the notch stays on the line */
+body .dash-slider-mark[style*="rotate"] {
+    --line-gap: 8px;
+    padding-left: var(--line-gap);
+    transform-origin: 0 calc(-1 * var(--line-gap));
+}
+
+body .dash-slider-mark[style*="rotate"]:before {
+    left: 0;
+}

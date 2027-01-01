@@ -29,6 +29,8 @@ Plotly figures are built off of the generated files in the `/data/gen` subdirect
 
 Generated files are kept up-to-date in the repo, you should never need to generate them on your end. But if the transformation process from source data files to generated data files interests you, the transformation process lives in `multi_ring_filebuilder.py` and you may explore its usage by running `./multi_ring_filebuilder.py --help` from the project root. The `multi_ring_filebuilder.py` processes use the source csv files (listed next) to write csv files to `/data/gen` (listed after). Note that the source files themselves are not modified or overwritten by `multi_ring_filebuilder.py`.
 
+To add a new election, save its raw results as `data/results/<year>.csv` (see `2024.csv` for the format) and run `./add_election.py <year> <US population>`. It calculates Voter Weight and Swing Weight and adds the election to both source files. Then set `YEAR_N` in `metadata.py` and rerun `multi_ring_filebuilder.py` for every combination of `--groups` and `--small`.
+
 Source csv files, containing all historical presidential election data used to generate figure-backing csv files: 
 * `theOneRing.csv` - state-level turnout, electoral college vote, swing margin, and some derived data for every presidential election since 1800
 * `totalsByYear.csv` - national aggregate summary data for every presidential election since 1788

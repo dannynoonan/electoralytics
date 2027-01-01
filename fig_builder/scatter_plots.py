@@ -1,7 +1,7 @@
 import plotly.express as px
 import plotly.graph_objects as go
 
-from data_processor.functions import apply_animation_settings, get_era_for_year, map_to_subdir
+from data_processor.functions import apply_animation_settings, fill_missing, get_era_for_year, map_to_subdir
 from metadata import Columns, FigDimensions, GROUPS_FOR_DIR, GROUP_COLORS, YEAR_0, YEAR_N
 
 
@@ -54,7 +54,7 @@ def build_vw_by_state_scatter_dots(data_obj, groups_dir, max_small, display_elem
             groups.extend(['3 ECV', '4-5 ECV'])
 
     # while I would prefer the NaNs to declare themselves as such, they don't render nicely as customdata params in hovertemplates
-    pivot_on_year_df.fillna(-1, inplace=True)
+    pivot_on_year_df = fill_missing(pivot_on_year_df)
 
     # display metadata common to (or that doesn't interfere with) all display types
     y_axis_title = 'Electoral College Votes'
@@ -387,7 +387,7 @@ def build_vw_by_state_scatter_bubbles(data_obj, groups_dir, max_small, fig_width
     fig.update_traces(
         hovertemplate="<br>".join([
             "<b>%{customdata[0]}</b><br>",
-            "Popular Vote: <b>%{customdata[1]:,}</b>",
+            "Popular Vote (Turnout): <b>%{customdata[1]:,}</b>",
             "Electoral College Votes: <b>%{x}</b>",
             "Popular Vote Per Elector: <b>%{customdata[2]:,}</b>",
             "Voter Weight: <b>%{y:.2f}</b>",

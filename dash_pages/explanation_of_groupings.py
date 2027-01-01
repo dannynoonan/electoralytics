@@ -1,14 +1,13 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar
 from metadata import YEAR_0, YEAR_N
 
 
 vicennial_gap = 20
-vicennial_years = [x for x in range(YEAR_0, YEAR_N+vicennial_gap, vicennial_gap)]
+vicennial_years = [x for x in range(YEAR_0, YEAR_N+1, vicennial_gap)]
 
 
 content = html.Div([
@@ -41,7 +40,7 @@ content = html.Div([
                     dcc.Slider(
                         id="year-input",
                         min=YEAR_0,
-                        max=YEAR_N,
+                        max=vicennial_years[-1],
                         step=None,
                         marks={
                             int(y): {'label': str(y), 'style': {'transform': 'rotate(45deg)', 'color': 'white'}}

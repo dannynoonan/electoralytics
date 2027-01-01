@@ -1,9 +1,9 @@
 import dash
 import dash_bootstrap_components as dbc
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 
 from dash_pages.components import navbar, data_obj
+from metadata import YEAR_N
 
 
 content = html.Div([
@@ -133,7 +133,7 @@ content = html.Div([
                         id="small-state-bias-year-input",
                         className="text-white",
                         min=1980,
-                        max=2020,
+                        max=YEAR_N,
                         step=None,
                         marks={
                             int(y): {'label': str(y), 'style': {'transform': 'rotate(45deg)', 'color': 'white'}}
