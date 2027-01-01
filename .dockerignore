@@ -1,0 +1,22 @@
+# Allowlist: ignore everything, then let back in only what the site needs to run.
+# A new module, folder or data file the site uses must be added here.
+*
+!requirements.txt
+!dash_app.py
+!metadata.py
+!assets/
+!dash_pages/
+!data/
+!data_processor/
+!fig_builder/
+!static/
+
+# Git-ignored leftovers that exist only on a laptop
+**/__pycache__
+**/.DS_Store
+data/_bk*
+data/censusDiffJunk
+static/notInUse
+static/1860Census.pdf
+static/screenshots/lineChartWIvsGAsince1800_prev.png
+static/screenshots/scatterBubblesAcw1932.png
